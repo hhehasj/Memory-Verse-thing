@@ -5,6 +5,7 @@
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <title>Memory Verse</title>
         <link rel="stylesheet" href="index.css" />
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mingcute_icon@2.9.72/font/Mingcute.min.css" />
     </head>
 
     <body>
@@ -149,6 +150,22 @@
                 <button id="save-selected">ADD</button>
             </div>
         </div>
+        <!------------------->
+
+        <!---Toast UI component--->
+        <div id="toast_container">
+            <div id="toast_body">
+                <!--Icon, Text, and Button-->
+                <i id="toast_icon" class="mgc_arrow_left_circle_line"></i>
+                <p id="toast_text">
+                    Saved/p>
+                    <button>
+                        <i class="mgc_close_small_line"></i>
+                    </button>
+                </p>
+            </div>
+        </div>
+        <!------------------------>
     </body>
 
     <script type="module" src="./index.js"></script>

@@ -29,5 +29,8 @@
     "dotenv": "^17.4.2",
     "tsx": "^4.23.1",
     "typescript": "^7.0.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.1": true
   }
 }
