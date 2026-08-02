@@ -389,6 +389,11 @@ save_selected.addEventListener("click", async (event) => {
         verse: verse_formatted,
       }),
     });
+    // TEST: console.log(typeof server_response.status);
+
+    if (server_response.status === 201) {
+      show_toast("success", "Passage successfully saved");
+    }
   } catch (err) {
     console.error("Network error:", err);
   }
@@ -455,3 +460,53 @@ setting_btn.addEventListener("click", () => {
     overlay.style.visibility = "hidden";
   }
 });
+
+function show_toast(purpose, message) {
+  // function close_toast(toast_clone) {
+  //   toast_clone.querySelector("button").addEventListener("click", () => {
+  //     toast_clone.remove();
+  //   });
+  // }
+
+  // function toast_timeout(toast_clone) {
+  //   setTimeout(close_toast(toast_clone), 30000);
+  // }
+
+  let template = document.getElementById("toast_template");
+  let toast_clone = template.content.cloneNode(true);
+  document.body.appendChild(toast_clone);
+
+  let toast_container = document.getElementById("toast_container");
+  let toast_text = document.getElementById("toast_text");
+
+  toast_text.textContent = message;
+
+  if (purpose === "success") {
+    toast_container.style.backgroundColor = "var(--toast_green)";
+
+    // toast_timeout(toast_clone);
+  }
+
+  if (purpose === "error") {
+    toast_container.style.backgroundColor = "var(--toast_red)";
+
+    // toast_timeout(toast_clone);
+  }
+
+  toast_container.querySelector("button").addEventListener("click", () => {
+    toast_container.style.opacity = "0";
+    toast_container.style.transform = "translateX(110%)";
+
+    toast_container.addEventListener(
+      "transitionend",
+      () => {
+        toast_container.remove();
+      },
+      { once: true },
+    );
+  });
+
+  void toast_container.offsetWidth; // might change this later because it forces browser to do extra computations
+
+  toast_container.style.transform = "translateX(0)";
+}
