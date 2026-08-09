@@ -321,9 +321,7 @@ select[multiple] {
     align-items: center;
     opacity: 1;
     transform: translateX(110%);
-    transition:
-        transform 0.3s ease-in-out,
-        opacity 0.7s ease-in-out;
+    transition: transform 0.3s ease-in-out;
 }
 #toast_body {
     width: 100%;
