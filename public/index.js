@@ -136,11 +136,6 @@ function convert_to_blanks(Passage) {
 }
 
 function renderDisplay() {
-  /* TODO: if (finished) {
-    main_display.textContent = "";
-    return;
-    } */
-
   main_display_front.dataset.userType = "true";
   main_display_front.setAttribute("contenteditable", "true");
 
@@ -149,31 +144,37 @@ function renderDisplay() {
 
   let htmlOutput = "";
 
-  // Display the blanks and the cursor
-  for (let i = 0; i < Blanks.length; i++) {
-    let className = "";
+  try {
+    // Display the blanks and the cursor
+    for (let i = 0; i < Blanks.length; i++) {
+      let className = "";
 
-    if (Blanks[i].status === "non-alphanumeric") {
-      htmlOutput += Blanks[i].character;
-      continue;
+      if (Blanks[i].status === "non-alphanumeric") {
+        htmlOutput += Blanks[i].character;
+        continue;
+      }
+
+      // Show what the user typed, or "_" if not yet reached
+      const displayCharacter = Blanks[i].character;
+
+      if (i === cursorIndex && main_display_front.dataset.userType === "true") {
+        className = "typing_cursor";
+      } else if (Blanks[i].status === "true") {
+        className = "char_correct";
+      } else if (Blanks[i].status === "false") {
+        className = "char_wrong";
+      }
+      htmlOutput += `<span class="${className}">${displayCharacter}</span>`;
     }
+    main_display_front.innerHTML = htmlOutput;
 
-    // Show what the user typed, or "_" if not yet reached
-    const displayCharacter = Blanks[i].character;
+    const main_display_rear = document.getElementById("main-display-rear");
+    main_display_rear.textContent = Original;
 
-    if (i === cursorIndex && main_display_front.dataset.userType === "true") {
-      className = "typing_cursor";
-    } else if (Blanks[i].status === "true") {
-      className = "char_correct";
-    } else if (Blanks[i].status === "false") {
-      className = "char_wrong";
-    }
-    htmlOutput += `<span class="${className}">${displayCharacter}</span>`;
+    show_toast("success", "Rendered successfully");
+  } catch (err) {
+    show_toast("error", "Render unsuccessful");
   }
-  main_display_front.innerHTML = htmlOutput;
-
-  const main_display_rear = document.getElementById("main-display-rear");
-  main_display_rear.textContent = Original;
 
   main_display_front.focus();
 }
@@ -376,6 +377,7 @@ save_selected.addEventListener("click", async (event) => {
 
   const [translation_id, book_abbrev] = return_versions_book(translation_select.value, books_select.value);
   console.log(translation_id, book_abbrev, chapter_select.value, verse_formatted);
+
   try {
     const server_response = await fetch(`add_verse`, {
       method: "POST",
@@ -395,6 +397,10 @@ save_selected.addEventListener("click", async (event) => {
       show_toast("success", "Passage successfully saved");
     }
   } catch (err) {
+    show_toast(
+      "error",
+      `Couldn't save ${translation_select.value} ${book_abbrev} ${chapter_select.value}:${verse_formatted}`,
+    );
     console.error("Network error:", err);
   }
 });
