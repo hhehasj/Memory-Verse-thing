@@ -1,6 +1,7 @@
 const setting_btn = document.getElementById("setting-btn");
 const quick_entry = document.getElementById("quick-entry");
-const main_display_front = document.getElementById("main-display-front");
+const main_front_face = document.getElementById("main-front-face");
+const main_rear_face = document.getElementById("main-rear-face");
 const translation_select = document.getElementById("translation-selection");
 const books_select = document.getElementById("books");
 const chapter_select = document.getElementById("chapter");
@@ -27,6 +28,7 @@ window.addEventListener("DOMContentLoaded", async function display_loadedVerses(
   convert_to_blanks(Original);
 
   renderDisplay();
+  // main_display.focus();
 });
 
 function return_versions_book(version, book) {
@@ -136,8 +138,8 @@ function convert_to_blanks(Passage) {
 }
 
 function renderDisplay() {
-  main_display_front.dataset.userType = "true";
-  main_display_front.setAttribute("contenteditable", "true");
+  main_front_face.dataset.userType = "true";
+  main_front_face.setAttribute("contenteditable", "true");
 
   const mv_title = document.getElementById("mv-title");
   mv_title.innerHTML = translation_select.value + " " + Arrays_of_Verses[arrayIndex][0];
@@ -157,7 +159,7 @@ function renderDisplay() {
       // Show what the user typed, or "_" if not yet reached
       const displayCharacter = Blanks[i].character;
 
-      if (i === cursorIndex && main_display_front.dataset.userType === "true") {
+      if (i === cursorIndex && main_front_face.dataset.userType === "true") {
         className = "typing_cursor";
       } else if (Blanks[i].status === "true") {
         className = "char_correct";
@@ -166,17 +168,19 @@ function renderDisplay() {
       }
       htmlOutput += `<span class="${className}">${displayCharacter}</span>`;
     }
-    main_display_front.innerHTML = htmlOutput;
+    main_front_face.innerHTML = htmlOutput;
 
-    const main_display_rear = document.getElementById("main-display-rear");
-    main_display_rear.textContent = Original;
+    // show_toast("success", "Rendered successfully");
+    // void main_display_front.offsetHeight;
+    // main_display_front.scrollTop = 0;
 
-    show_toast("success", "Rendered successfully");
+    main_rear_face.textContent = Original;
+
+    // void main_display_front.offsetHeight;
+    // main_display_rear.scrollTop = 0;
   } catch (err) {
     show_toast("error", "Render unsuccessful");
   }
-
-  main_display_front.focus();
 }
 
 quick_entry.addEventListener("keydown", async (event) => {
@@ -206,12 +210,12 @@ quick_entry.addEventListener("keydown", async (event) => {
     // Initial rendering
     renderDisplay();
 
-    main_display_front.focus();
+    // main_display_front.focus();
   }
 });
 
-main_display_front.addEventListener("keydown", (event) => {
-  if (main_display_front.dataset.userType !== "true") {
+main_front_face.addEventListener("keydown", (event) => {
+  if (main_front_face.dataset.userType !== "true") {
     return;
   }
   // TODO: let finished = false;
@@ -251,8 +255,8 @@ main_display_front.addEventListener("keydown", (event) => {
   }
 
   if (cursorIndex >= Blanks.length) {
-    main_display_front.dataset.userType = "false";
-    main_display_front.setAttribute("contenteditable", "false");
+    main_front_face.dataset.userType = "false";
+    main_front_face.setAttribute("contenteditable", "false");
     // TODO: finished = true;
   }
 
@@ -419,17 +423,19 @@ button_group1.addEventListener("click", (event) => {
         Blanks = [];
         convert_to_blanks(Original);
 
-        main_display.classList.remove("is_flipped");
+        main_display.classList.remove("is-flipped");
 
         renderDisplay();
+        // main_display.focus();
       }
     }
 
     if (button_pressed.id === "show-btn") {
-      // main_display.style.transform = "rotateX(180deg)";
-      // console.log("SHOW-BTN");
-      main_display.classList.toggle("flipped");
-      console.log(main_display.classList);
+      console.log("SHOW-BTN");
+      const is_flipped = main_display.classList.toggle("is-flipped");
+      main_rear_face.style.pointerEvents = is_flipped ? "all" : "none";
+
+      // console.log(main_display.classList);
     }
 
     if (button_pressed.id === "next-btn") {
@@ -441,9 +447,10 @@ button_group1.addEventListener("click", (event) => {
         Blanks = [];
         convert_to_blanks(Original);
 
-        main_display.classList.remove("is_flipped");
+        main_display.classList.remove("is-flipped");
 
         renderDisplay();
+        // main_display.focus();
       }
     }
   }

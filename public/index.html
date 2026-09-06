@@ -7,8 +7,6 @@
         <link rel="stylesheet" href="index.css" />
         <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/mingcute_icon@2.9.72/font/Mingcute.min.css" />
     </head>
-
-    <body>
         <main>
             <h3 id="mv-title"></h3>
             <button id="setting-btn" type="button">
@@ -19,10 +17,14 @@
                     height="40px"
                 />
             </button>
-            <div id="main-display" contenteditable="false" data-user-type="false">
-                <div id="main-display-front" , class="main-display-something"></div>
-                <div id="main-display-rear" , class="main-display-something"></div>
+
+            <div id="main-display" contenteditable="false" data-main-enabled="false">
+                <div class="main-display-content">
+                    <div id="main-front-face" class="main-faces" data-user-type="true"></div>
+                    <div id="main-rear-face" class="main-faces"></div>
+                </div>
             </div>
+
             <div id="button-group1">
                 <button id="prev-btn" class="switch-btns">Prev</button>
                 <button id="show-btn" class="switch-btns">Show</button>
@@ -148,6 +150,14 @@
                     <option>Select Verse</option>
                 </select>
                 <button id="save-selected">ADD</button>
+            </div>
+
+            <button id="preview">Preview</button>
+            <select id="font-select"></select>
+            <div id="font_size_container">
+                <button>-</button>
+                <p>0</p>
+                <button>+</button>
             </div>
         </div>
         <!------------------->
