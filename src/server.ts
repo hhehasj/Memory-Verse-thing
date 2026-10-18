@@ -6,6 +6,12 @@ import { get_passage, get_max_verses } from "./get_bible.ts";
 import { addVerse, loadVerses } from "./database.ts";
 import "dotenv/config";
 
+interface YouVersionPassage {
+  id: string;
+  content: string;
+  reference: string;
+}
+
 const app = express();
 
 const __filename = fileURLToPath(import.meta.url);
@@ -49,8 +55,7 @@ app.get("/:translation/:book/:chapter/:verse", async (req, res) => {
   // TEST: console.log(typeof Number(translation), typeof book, typeof chapter, typeof verse);
 
   try {
-    const api_passage = await get_passage(Number(translation), book, chapter, verse);
-    // TEST: console.log(passage, typeof passage);
+    const api_passage: YouVersionPassage | undefined = await get_passage(Number(translation), book, chapter, verse);
     res.json(api_passage);
     // res.sendStatus(200);
   } catch (err) {
