@@ -8,19 +8,25 @@ const chapter_select = document.getElementById("chapter");
 const save_selected = document.getElementById("save-selected");
 const verse_select = document.getElementById("verse");
 const button_group1 = document.getElementById("button-group1");
+const increase_font_btn = document.getElementById("plus-btn");
+const decrease_font_btn = document.getElementById("minus-btn");
 
 let Original;
 let Blanks;
 let cursorIndex;
 let arrayIndex = 0;
+let Font_Size = 0;
 const PORT = 8080;
 
 window.addEventListener("DOMContentLoaded", async function display_loadedVerses() {
   const response = await fetch("db/load_verses");
   const data = await response.json();
+  const font_size_p = document.querySelector("#font-size-body p");
+  const main_faces_element = document.querySelector(".main-faces");
   globalThis.Arrays_of_Verses = data;
 
   Original = data[arrayIndex][1];
+  // console.log(Original);
   Blanks = [];
   cursorIndex = 0;
 
@@ -28,7 +34,10 @@ window.addEventListener("DOMContentLoaded", async function display_loadedVerses(
   convert_to_blanks(Original);
 
   renderDisplay();
-  // main_display.focus();
+  main_front_face.focus();
+
+  font_size_p.textContent = window.getComputedStyle(main_faces_element).fontSize;
+  Font_Size = parseFloat(window.getComputedStyle(main_faces_element).fontSize);
 });
 
 function return_versions_book(version, book) {
@@ -148,12 +157,18 @@ function renderDisplay() {
 
   try {
     // Display the blanks and the cursor
-    for (let i = 0; i < Blanks.length; i++) {
+    let i = 0;
+    for (i; i < Blanks.length; i++) {
       let className = "";
 
+      // This is to skip over the spaces
       if (Blanks[i].status === "non-alphanumeric") {
         htmlOutput += Blanks[i].character;
         continue;
+      }
+
+      if (Blanks[i].character == '"') {
+        cursorIndex++;
       }
 
       // Show what the user typed, or "_" if not yet reached
@@ -168,16 +183,10 @@ function renderDisplay() {
       }
       htmlOutput += `<span class="${className}">${displayCharacter}</span>`;
     }
+
     main_front_face.innerHTML = htmlOutput;
 
-    // show_toast("success", "Rendered successfully");
-    // void main_display_front.offsetHeight;
-    // main_display_front.scrollTop = 0;
-
     main_rear_face.textContent = Original;
-
-    // void main_display_front.offsetHeight;
-    // main_display_rear.scrollTop = 0;
   } catch (err) {
     show_toast("error", "Render unsuccessful");
   }
@@ -210,7 +219,7 @@ quick_entry.addEventListener("keydown", async (event) => {
     // Initial rendering
     renderDisplay();
 
-    // main_display_front.focus();
+    main_front_face.focus();
   }
 });
 
@@ -416,9 +425,9 @@ button_group1.addEventListener("click", (event) => {
 
     if (button_pressed.id === "prev-btn") {
       if (Arrays_of_Verses[--arrayIndex]) {
-        console.log(Arrays_of_Verses[arrayIndex]);
+        // console.log(Arrays_of_Verses[arrayIndex]);
         Original = Arrays_of_Verses[arrayIndex][1];
-        console.log(Original);
+        // TEST: console.log(Original);
         cursorIndex = 0;
         Blanks = [];
         convert_to_blanks(Original);
@@ -426,23 +435,20 @@ button_group1.addEventListener("click", (event) => {
         main_display.classList.remove("is-flipped");
 
         renderDisplay();
-        // main_display.focus();
+        main_front_face.focus();
       }
     }
 
     if (button_pressed.id === "show-btn") {
-      console.log("SHOW-BTN");
+      // TEST: console.log("SHOW-BTN");
       const is_flipped = main_display.classList.toggle("is-flipped");
       main_rear_face.style.pointerEvents = is_flipped ? "all" : "none";
-
-      // console.log(main_display.classList);
     }
 
     if (button_pressed.id === "next-btn") {
       if (Arrays_of_Verses[++arrayIndex]) {
-        console.log(Arrays_of_Verses[arrayIndex]);
         Original = Arrays_of_Verses[arrayIndex][1];
-        console.log(Original);
+        // TEST: console.log(Original);
         cursorIndex = 0;
         Blanks = [];
         convert_to_blanks(Original);
@@ -450,7 +456,7 @@ button_group1.addEventListener("click", (event) => {
         main_display.classList.remove("is-flipped");
 
         renderDisplay();
-        // main_display.focus();
+        main_front_face.focus();
       }
     }
   }
@@ -519,4 +525,29 @@ function show_toast(purpose, message) {
   void toast_container.offsetWidth; // might change this later because it forces browser to do extra computations
 
   toast_container.style.transform = "translateX(0)";
+}
+
+increase_font_btn.addEventListener("click", () => {
+  updateFontSize(increase_font_btn);
+});
+decrease_font_btn.addEventListener("click", () => {
+  updateFontSize(decrease_font_btn);
+});
+
+function updateFontSize(button) {
+  const main_faces_element = document.querySelectorAll(".main-faces");
+  const font_size_p = document.querySelector("#font-size-body p");
+
+  if (button.textContent == "+") {
+    Font_Size += 1;
+    main_faces_element[0].style.fontSize = `${Font_Size}px`;
+    main_faces_element[1].style.fontSize = `${Font_Size}px`;
+  }
+
+  if (button.textContent == "-") {
+    Font_Size -= 1;
+    main_faces_element[0].style.fontSize = `${Font_Size}px`;
+    main_faces_element[1].style.fontSize = `${Font_Size}px`;
+  }
+  font_size_p.textContent = `${Font_Size}px`;
 }

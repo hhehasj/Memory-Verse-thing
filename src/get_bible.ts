@@ -9,6 +9,30 @@ const options = {
 };
 
 export async function get_passage(translation: number, book: string, chapter: string, verse: string) {
+  interface YouVersionPassage {
+    id: string;
+    content: string;
+    reference: string;
+  }
+
+  function remove_quotations(YouVersionText: YouVersionPassage) {
+    // console.log("Before: ", YouVersionText.content);
+    // console.log(typeof YouVersionText.content);
+    console.log(YouVersionText.content[0]);
+    console.log(YouVersionText.content.at(-1));
+
+    const quotes = ['"', "“", "”"];
+
+    if (
+      quotes.includes(YouVersionText.content[0]) &&
+      YouVersionText.content.at(-1) !== undefined &&
+      quotes.includes(YouVersionText.content.at(-1))
+    ) {
+      YouVersionText.content = YouVersionText.content.slice(1, -1);
+    }
+    console.log(YouVersionText.content);
+  }
+
   const passage_path: string = `${book}.${chapter}.${verse}`.trim();
   // TEST: console.log(translation, typeof translation);
   // TEST: console.log(passage_path, typeof passage_path);
@@ -20,6 +44,7 @@ export async function get_passage(translation: number, book: string, chapter: st
     );
 
     const data = await response.json();
+    remove_quotations(data);
     return data;
   } catch (err) {
     console.error(err);

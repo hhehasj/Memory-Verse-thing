@@ -49,7 +49,7 @@ export async function addVerse(translation_id: number, book_abbrev: string, chap
   try {
     await client.connect();
     await client.db("admin").command({ ping: 1 });
-    // TEST: console.log("CONNECTED");
+    console.log("CONNECTED");
 
     const db = client.db(databaseName);
     const collection = db.collection("Verses");
