@@ -8,13 +8,14 @@ const chapter_select = document.getElementById("chapter");
 const save_selected = document.getElementById("save-selected");
 const verse_select = document.getElementById("verse");
 const button_group1 = document.getElementById("button-group1");
-const increase_font_btn = document.querySelector("#font-size-body button:first-child");
-const decrease_font_btn = document.querySelector("#font-size-body button:last-child");
+const increase_font_btn = document.getElementById("plus-btn");
+const decrease_font_btn = document.getElementById("minus-btn");
 
 let Original;
 let Blanks;
 let cursorIndex;
 let arrayIndex = 0;
+let Font_Size = 0;
 const PORT = 8080;
 
 window.addEventListener("DOMContentLoaded", async function display_loadedVerses() {
@@ -36,6 +37,7 @@ window.addEventListener("DOMContentLoaded", async function display_loadedVerses(
   main_front_face.focus();
 
   font_size_p.textContent = window.getComputedStyle(main_faces_element).fontSize;
+  Font_Size = parseFloat(window.getComputedStyle(main_faces_element).fontSize);
 });
 
 function return_versions_book(version, book) {
@@ -525,15 +527,27 @@ function show_toast(purpose, message) {
   toast_container.style.transform = "translateX(0)";
 }
 
-increase_font_btn.addEventListener("click", updateFontSize("+"));
-decrease_font_btn.addEventListener("click", updateFontSize("-"));
+increase_font_btn.addEventListener("click", () => {
+  updateFontSize(increase_font_btn);
+});
+decrease_font_btn.addEventListener("click", () => {
+  updateFontSize(decrease_font_btn);
+});
 
 function updateFontSize(button) {
-  console.log(button);
-  // console.log("Hello World");
-  // if (button.innerHTML == "+") {
-  // }
+  const main_faces_element = document.querySelectorAll(".main-faces");
+  const font_size_p = document.querySelector("#font-size-body p");
 
-  // if (button.innerHTML == "-") {
-  // }
+  if (button.textContent == "+") {
+    Font_Size += 1;
+    main_faces_element[0].style.fontSize = `${Font_Size}px`;
+    main_faces_element[1].style.fontSize = `${Font_Size}px`;
+  }
+
+  if (button.textContent == "-") {
+    Font_Size -= 1;
+    main_faces_element[0].style.fontSize = `${Font_Size}px`;
+    main_faces_element[1].style.fontSize = `${Font_Size}px`;
+  }
+  font_size_p.textContent = `${Font_Size}px`;
 }

@@ -70,7 +70,7 @@ app.post("/add_verse/", async (req, res) => {
   try {
     const { translationID, book, chapter, verse } = req.body;
     // console.log(translationID, book, chapter, verse);
-    // addVerse(Number(translationID), book, chapter, verse);
+    addVerse(Number(translationID), book, chapter, verse);
     res.sendStatus(201);
   } catch (err) {
     console.log(err);
