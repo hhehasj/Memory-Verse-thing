@@ -205,6 +205,9 @@ quick_entry.addEventListener("keydown", async (event) => {
 
     event.target.value = "";
 
+    const mv_title = document.getElementById("mv-title");
+    mv_title.innerHTML = `${entry_translation} ${entry_book} ${chapter}:${verse}`;
+
     const server_response = await fetch(`${translation}/${book}/${chapter}/${verse}`);
     const server_data = await server_response.json();
     Original = server_data.content;
