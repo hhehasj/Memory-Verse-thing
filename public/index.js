@@ -10,12 +10,14 @@ const verse_select = document.getElementById("verse");
 const button_group1 = document.getElementById("button-group1");
 const increase_font_btn = document.getElementById("plus-btn");
 const decrease_font_btn = document.getElementById("minus-btn");
+const font_select = document.getElementById("font-select");
 
 let Original;
 let Blanks;
 let cursorIndex;
 let arrayIndex = 0;
 let Font_Size = 0;
+let Font_Family = "Comic Sans MS";
 const PORT = 8080;
 
 window.addEventListener("DOMContentLoaded", async function display_loadedVerses() {
@@ -38,6 +40,8 @@ window.addEventListener("DOMContentLoaded", async function display_loadedVerses(
 
   font_size_p.textContent = window.getComputedStyle(main_faces_element).fontSize;
   Font_Size = parseFloat(window.getComputedStyle(main_faces_element).fontSize);
+
+  fill_font_select();
 });
 
 function return_versions_book(version, book) {
@@ -536,7 +540,6 @@ increase_font_btn.addEventListener("click", () => {
 decrease_font_btn.addEventListener("click", () => {
   updateFontSize(decrease_font_btn);
 });
-
 function updateFontSize(button) {
   const main_faces_element = document.querySelectorAll(".main-faces");
   const font_size_p = document.querySelector("#font-size-body p");
@@ -554,3 +557,20 @@ function updateFontSize(button) {
   }
   font_size_p.textContent = `${Font_Size}px`;
 }
+
+function fill_font_select() {
+  const Font_Options = ["Comic Sans MS", "Arial", "Helvetica", "sans-serif", "Times New Roman"];
+  const select_options = Font_Options.map((font_family) => {
+    return new Option(font_family.toUpperCase(), font_family);
+  });
+
+  font_select.replaceChildren(...select_options);
+}
+
+font_select.addEventListener("change", (event) => {
+  console.log("Font changed", event.target.value);
+  Font_Family = event.target.value;
+  const main_faces_element = document.querySelectorAll(".main-faces");
+  main_faces_element[0].style.fontFamily = Font_Family;
+  main_faces_element[1].style.fontFamily = Font_Family;
+});

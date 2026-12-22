@@ -363,9 +363,11 @@ select[multiple] {
 }
 .char_correct {
     background-color: hsl(120, 100%, 40%, 0.45);
+    font-family: inherit;
 }
 .char_wrong {
     background-color: hsl(0, 100%, 50%, 0.4);
+    font-family: inherit;
 }
 
 #toast_container {
